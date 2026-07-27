@@ -140,6 +140,9 @@ FR = {
     "QuickAddSheet":          u(1, 0x93),
     "SavingsGoalContributionService": u(1, 0x94),
     "TEST_SavingsGoalContribution":   u(1, 0x95),
+    "StreakCalculator":       u(1, 0x96),
+    "MilestoneEngine":        u(1, 0x97),
+    "EasterEgg":              u(1, 0x98),
 }
 
 # Build files
@@ -288,6 +291,9 @@ APP_SOURCES = [
     ("OnboardingView",          "Views/Onboarding/OnboardingView.swift"),
     ("DuplicateSweeper",        "Utilities/DuplicateSweeper.swift"),
     ("SavingsGoalContributionService", "Utilities/SavingsGoalContributionService.swift"),
+    ("StreakCalculator",        "Utilities/StreakCalculator.swift"),
+    ("MilestoneEngine",         "Utilities/MilestoneEngine.swift"),
+    ("EasterEgg",               "Utilities/EasterEgg.swift"),
 ]
 
 TEST_SOURCES = [
@@ -515,7 +521,7 @@ def pbxproj():
     simple_group("Components",   "Components",   ["DesignSystem","NestBackground","SectionHeader","AmountText","StatTile","ThinProgressBar","CompactProgressRow","LedgerRowView","EmptyStateView","EggProgressView","CategoryBadgeView","AmountLabel"])
     simple_group("ImportViews",  "Import",       ["CSVImportView"])
     simple_group("Categories",   "Categories",   ["CategoryManagementView", "AddEditCategoryView"])
-    simple_group("Utilities",    "Utilities",    ["CSVParser", "AccountBalanceService", "TransferBalanceService", "TransactionEntryService", "MonthlyReviewCalculator", "NetWorthCalculator", "TransactionFilter", "SafeSpendCalculator", "DebtPayoffCalculator", "RecurringProjection", "NotificationScheduler", "BudgetAlertCoordinator", "AmountParser", "CurrencyFormat", "DataExporter", "BalanceSnapshotService", "SubscriptionDetector", "CategoryRuleEngine", "SpendingDeltaCalculator", "NarrativeGenerator", "AppLockController", "TransactionGrouping", "DuplicateSweeper", "SavingsGoalContributionService"])
+    simple_group("Utilities",    "Utilities",    ["CSVParser", "AccountBalanceService", "TransferBalanceService", "TransactionEntryService", "MonthlyReviewCalculator", "NetWorthCalculator", "TransactionFilter", "SafeSpendCalculator", "DebtPayoffCalculator", "RecurringProjection", "NotificationScheduler", "BudgetAlertCoordinator", "AmountParser", "CurrencyFormat", "DataExporter", "BalanceSnapshotService", "SubscriptionDetector", "CategoryRuleEngine", "SpendingDeltaCalculator", "NarrativeGenerator", "AppLockController", "TransactionGrouping", "DuplicateSweeper", "SavingsGoalContributionService", "StreakCalculator", "MilestoneEngine", "EasterEgg"])
     simple_group("Forecast",    "Forecast",     ["ForecastEngine", "CashFlowForecastView", "CashFlowCalendarView"])
     simple_group("MonthlyReview", "MonthlyReview", ["MonthlyReviewView"])
     simple_group("SavingsGoals", "SavingsGoals", ["SavingsGoalsView", "AddSavingsGoalView"])
