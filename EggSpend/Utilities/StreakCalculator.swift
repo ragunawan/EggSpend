@@ -18,6 +18,12 @@ import Foundation
 ///   exactly the engagement this measures — unlike the spend metrics elsewhere in the
 ///   app, which exclude adjustments because they aren't real spending.
 /// - **Includes `Transfer`s.** Moving money between your own accounts is logging too.
+/// - **Includes explicitly marked no-spend days.** A day where the user spent
+///   nothing produces no transaction, so counting logged rows alone would break the
+///   streak for the *best* possible financial day and quietly reward inventing a
+///   transaction to protect the number. `NoSpendLedger` lets the user say "I spent
+///   nothing today" instead, which is still a deliberate action and still true. See
+///   that type for the rules that keep the escape hatch honest.
 ///
 /// All day math goes through `Calendar.dateComponents(_:from:to:)` on `startOfDay`
 /// values rather than 86,400-second arithmetic, so DST transitions don't silently
@@ -27,21 +33,39 @@ enum StreakCalculator {
     // MARK: - Result
 
     struct Streak: Equatable {
-        /// Length of the run of consecutive logging days ending today or yesterday.
+        /// Length of the run of consecutive active days ending today or yesterday.
         /// `0` once the run is broken (two or more days missed).
         let current: Int
         /// Longest run ever recorded, including the current one.
         let best: Int
-        /// `startOfDay` of the most recent logging day; `nil` when nothing was ever logged.
+        /// `startOfDay` of the most recent active day; `nil` when nothing was ever recorded.
         let lastLoggedDay: Date?
-        /// Whether something was logged today.
-        let loggedToday: Bool
+        /// Whether today is already accounted for — either something was logged or
+        /// the day was marked no-spend. Named for the streak's question ("is today
+        /// safe?"), not for how it was answered.
+        let coveredToday: Bool
 
         /// A live streak that today hasn't extended yet — the state worth nudging about.
         /// Deliberately false when `current == 0`: there is nothing left to lose.
-        var isAtRisk: Bool { current > 0 && !loggedToday }
+        var isAtRisk: Bool { current > 0 && !coveredToday }
 
-        static let empty = Streak(current: 0, best: 0, lastLoggedDay: nil, loggedToday: false)
+        static let empty = Streak(current: 0, best: 0, lastLoggedDay: nil, coveredToday: false)
+    }
+
+    // MARK: - Day status
+
+    /// How a single calendar day contributed to the streak. Drives the day-dot row
+    /// in `NestStreakCard`; kept here so the view never re-derives streak semantics.
+    enum DayStatus: Equatable {
+        case logged
+        case noSpend
+        case missed
+    }
+
+    struct RecentDay: Identifiable, Equatable {
+        var id: Date { date }
+        let date: Date
+        let status: DayStatus
     }
 
     /// Streak lengths worth celebrating, ascending. Shared with `MilestoneEngine`
@@ -75,28 +99,66 @@ enum StreakCalculator {
     static func streak(
         transactions: [Transaction],
         transfers: [Transfer] = [],
+        noSpendDays: Set<Date> = [],
         asOf now: Date = .now,
         calendar: Calendar = .current
     ) -> Streak {
         streak(
             loggedDays: loggedDays(transactions: transactions, transfers: transfers, calendar: calendar),
+            noSpendDays: noSpendDays,
             asOf: now,
             calendar: calendar
         )
     }
 
-    /// Core run-length math over an already-reduced set of logging days.
+    /// The last `count` days ending today, oldest first, each tagged with how it
+    /// contributed. A day that was both logged and marked no-spend reads as
+    /// `.logged` — an actual transaction is the stronger signal, and the two
+    /// together mean the user logged something after marking the day quiet.
+    static func recentDays(
+        count: Int = 7,
+        loggedDays: Set<Date>,
+        noSpendDays: Set<Date> = [],
+        asOf now: Date = .now,
+        calendar: Calendar = .current
+    ) -> [RecentDay] {
+        let today = calendar.startOfDay(for: now)
+        return (0..<max(0, count)).reversed().compactMap { offset in
+            guard let shifted = calendar.date(byAdding: .day, value: -offset, to: today) else { return nil }
+            // Re-normalize: subtracting a day from midnight lands on a wall-clock
+            // time that may not exist on a spring-forward date.
+            let day = calendar.startOfDay(for: shifted)
+            let status: DayStatus
+            if loggedDays.contains(day) {
+                status = .logged
+            } else if noSpendDays.contains(day) {
+                status = .noSpend
+            } else {
+                status = .missed
+            }
+            return RecentDay(date: day, status: status)
+        }
+    }
+
+    /// Core run-length math over an already-reduced set of days.
     /// Split out from the model-walking overload above so tests can pin the
     /// calendar edges (DST, month/year boundaries, leap day) without building
     /// SwiftData fixtures for each one.
     static func streak(
-        loggedDays days: Set<Date>,
+        loggedDays: Set<Date>,
+        noSpendDays: Set<Date> = [],
         asOf now: Date = .now,
         calendar: Calendar = .current
     ) -> Streak {
+        let today = calendar.startOfDay(for: now)
+        // A no-spend mark dated in the future would read as "covered today" via the
+        // clamp below and let a streak run itself. `NoSpendLedger.isMarkable` already
+        // refuses to write one; this is the read-side guard for a value that slipped
+        // in some other way (a timezone jump backward across the date line).
+        let days = loggedDays.union(noSpendDays.filter { calendar.startOfDay(for: $0) <= today })
+
         guard let newest = days.max() else { return .empty }
         let sorted = days.sorted()
-        let today = calendar.startOfDay(for: now)
 
         // Best run: one ascending pass, breaking the run whenever two adjacent
         // days aren't exactly one calendar day apart.
@@ -115,7 +177,7 @@ enum StreakCalculator {
         // One grace day: logging at 11pm Monday then 1am Wednesday keeps the run
         // alive, missing a full day ends it.
         guard daysSinceNewest <= 1 else {
-            return Streak(current: 0, best: best, lastLoggedDay: newest, loggedToday: false)
+            return Streak(current: 0, best: best, lastLoggedDay: newest, coveredToday: false)
         }
 
         var current = 1
@@ -130,7 +192,7 @@ enum StreakCalculator {
             current: current,
             best: max(best, current),
             lastLoggedDay: newest,
-            loggedToday: daysSinceNewest == 0
+            coveredToday: daysSinceNewest == 0
         )
     }
 

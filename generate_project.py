@@ -143,6 +143,10 @@ FR = {
     "StreakCalculator":       u(1, 0x96),
     "MilestoneEngine":        u(1, 0x97),
     "EasterEgg":              u(1, 0x98),
+    "NoSpendLedger":          u(1, 0x99),
+    "NestStreakCard":         u(1, 0x9A),
+    "TEST_StreakCalculator":  u(1, 0x9B),
+    "TEST_NoSpendLedger":     u(1, 0x9C),
 }
 
 # Build files
@@ -294,6 +298,8 @@ APP_SOURCES = [
     ("StreakCalculator",        "Utilities/StreakCalculator.swift"),
     ("MilestoneEngine",         "Utilities/MilestoneEngine.swift"),
     ("EasterEgg",               "Utilities/EasterEgg.swift"),
+    ("NoSpendLedger",           "Utilities/NoSpendLedger.swift"),
+    ("NestStreakCard",          "Views/Components/NestStreakCard.swift"),
 ]
 
 TEST_SOURCES = [
@@ -329,6 +335,8 @@ TEST_SOURCES = [
     ("TEST_TransactionEntryService", "EggSpendTests/TransactionEntryServiceTests.swift"),
     ("TEST_MerchantSuggestion", "EggSpendTests/MerchantSuggestionTests.swift"),
     ("TEST_SavingsGoalContribution", "EggSpendTests/SavingsGoalContributionServiceTests.swift"),
+    ("TEST_StreakCalculator",   "EggSpendTests/StreakCalculatorTests.swift"),
+    ("TEST_NoSpendLedger",      "EggSpendTests/NoSpendLedgerTests.swift"),
 ]
 
 def pbxproj():
@@ -518,10 +526,10 @@ def pbxproj():
     simple_group("NetWorth",     "NetWorth",     ["NetWorthView"])
     simple_group("Metrics",      "Metrics",      ["MetricsView"])
     simple_group("Accounts",     "Accounts",     ["AddAccountView","DebtPayoffPlannerView"])
-    simple_group("Components",   "Components",   ["DesignSystem","NestBackground","SectionHeader","AmountText","StatTile","ThinProgressBar","CompactProgressRow","LedgerRowView","EmptyStateView","EggProgressView","CategoryBadgeView","AmountLabel"])
+    simple_group("Components",   "Components",   ["DesignSystem","NestBackground","SectionHeader","AmountText","StatTile","ThinProgressBar","CompactProgressRow","LedgerRowView","EmptyStateView","EggProgressView","CategoryBadgeView","AmountLabel","NestStreakCard"])
     simple_group("ImportViews",  "Import",       ["CSVImportView"])
     simple_group("Categories",   "Categories",   ["CategoryManagementView", "AddEditCategoryView"])
-    simple_group("Utilities",    "Utilities",    ["CSVParser", "AccountBalanceService", "TransferBalanceService", "TransactionEntryService", "MonthlyReviewCalculator", "NetWorthCalculator", "TransactionFilter", "SafeSpendCalculator", "DebtPayoffCalculator", "RecurringProjection", "NotificationScheduler", "BudgetAlertCoordinator", "AmountParser", "CurrencyFormat", "DataExporter", "BalanceSnapshotService", "SubscriptionDetector", "CategoryRuleEngine", "SpendingDeltaCalculator", "NarrativeGenerator", "AppLockController", "TransactionGrouping", "DuplicateSweeper", "SavingsGoalContributionService", "StreakCalculator", "MilestoneEngine", "EasterEgg"])
+    simple_group("Utilities",    "Utilities",    ["CSVParser", "AccountBalanceService", "TransferBalanceService", "TransactionEntryService", "MonthlyReviewCalculator", "NetWorthCalculator", "TransactionFilter", "SafeSpendCalculator", "DebtPayoffCalculator", "RecurringProjection", "NotificationScheduler", "BudgetAlertCoordinator", "AmountParser", "CurrencyFormat", "DataExporter", "BalanceSnapshotService", "SubscriptionDetector", "CategoryRuleEngine", "SpendingDeltaCalculator", "NarrativeGenerator", "AppLockController", "TransactionGrouping", "DuplicateSweeper", "SavingsGoalContributionService", "StreakCalculator", "MilestoneEngine", "EasterEgg", "NoSpendLedger"])
     simple_group("Forecast",    "Forecast",     ["ForecastEngine", "CashFlowForecastView", "CashFlowCalendarView"])
     simple_group("MonthlyReview", "MonthlyReview", ["MonthlyReviewView"])
     simple_group("SavingsGoals", "SavingsGoals", ["SavingsGoalsView", "AddSavingsGoalView"])
