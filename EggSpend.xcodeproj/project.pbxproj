@@ -90,6 +90,11 @@
 		AA0200000000000000000065 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000080 /* OnboardingView.swift */; };
 		AA0200000000000000000066 /* DuplicateSweeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000081 /* DuplicateSweeper.swift */; };
 		AA0200000000000000000079 /* SavingsGoalContributionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000094 /* SavingsGoalContributionService.swift */; };
+		AA020000000000000000007B /* StreakCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000096 /* StreakCalculator.swift */; };
+		AA020000000000000000007C /* MilestoneEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000097 /* MilestoneEngine.swift */; };
+		AA020000000000000000007D /* EasterEgg.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000098 /* EasterEgg.swift */; };
+		AA020000000000000000007E /* NoSpendLedger.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000099 /* NoSpendLedger.swift */; };
+		AA020000000000000000007F /* NestStreakCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA010000000000000000009A /* NestStreakCard.swift */; };
 		AA0200000000000000000011 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000012 /* Assets.xcassets */; };
 		AA0200000000000000000039 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000051 /* PrivacyInfo.xcprivacy */; };
 		AA0200000000000000000068 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000083 /* Localizable.xcstrings */; };
@@ -125,6 +130,8 @@
 		AA0200000000000000000074 /* TransactionEntryServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA010000000000000000008F /* TransactionEntryServiceTests.swift */; };
 		AA0200000000000000000077 /* MerchantSuggestionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000092 /* MerchantSuggestionTests.swift */; };
 		AA020000000000000000007A /* SavingsGoalContributionServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0100000000000000000095 /* SavingsGoalContributionServiceTests.swift */; };
+		AA0200000000000000000080 /* StreakCalculatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA010000000000000000009B /* StreakCalculatorTests.swift */; };
+		AA0200000000000000000081 /* NoSpendLedgerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA010000000000000000009C /* NoSpendLedgerTests.swift */; };
 		/* End PBXBuildFile section */
 
 		/* Begin PBXContainerItemProxy section */
@@ -223,6 +230,11 @@
 		AA0100000000000000000080 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		AA0100000000000000000081 /* DuplicateSweeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DuplicateSweeper.swift; sourceTree = "<group>"; };
 		AA0100000000000000000094 /* SavingsGoalContributionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsGoalContributionService.swift; sourceTree = "<group>"; };
+		AA0100000000000000000096 /* StreakCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculator.swift; sourceTree = "<group>"; };
+		AA0100000000000000000097 /* MilestoneEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MilestoneEngine.swift; sourceTree = "<group>"; };
+		AA0100000000000000000098 /* EasterEgg.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EasterEgg.swift; sourceTree = "<group>"; };
+		AA0100000000000000000099 /* NoSpendLedger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoSpendLedger.swift; sourceTree = "<group>"; };
+		AA010000000000000000009A /* NestStreakCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NestStreakCard.swift; sourceTree = "<group>"; };
 		AA0100000000000000000012 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AA010000000000000000001D /* EggSpend.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = EggSpend.entitlements; sourceTree = "<group>"; };
 		AA0100000000000000000051 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -259,6 +271,8 @@
 		AA010000000000000000008F /* TransactionEntryServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransactionEntryServiceTests.swift; sourceTree = "<group>"; };
 		AA0100000000000000000092 /* MerchantSuggestionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MerchantSuggestionTests.swift; sourceTree = "<group>"; };
 		AA0100000000000000000095 /* SavingsGoalContributionServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsGoalContributionServiceTests.swift; sourceTree = "<group>"; };
+		AA010000000000000000009B /* StreakCalculatorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakCalculatorTests.swift; sourceTree = "<group>"; };
+		AA010000000000000000009C /* NoSpendLedgerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoSpendLedgerTests.swift; sourceTree = "<group>"; };
 		/* End PBXFileReference section */
 
 		/* Begin PBXFrameworksBuildPhase section */
@@ -463,6 +477,7 @@
 				AA0100000000000000000017 /* EggProgressView.swift */,
 				AA010000000000000000000E /* CategoryBadgeView.swift */,
 				AA010000000000000000000F /* AmountLabel.swift */,
+				AA010000000000000000009A /* NestStreakCard.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -511,6 +526,10 @@
 				AA010000000000000000007E /* TransactionGrouping.swift */,
 				AA0100000000000000000081 /* DuplicateSweeper.swift */,
 				AA0100000000000000000094 /* SavingsGoalContributionService.swift */,
+				AA0100000000000000000096 /* StreakCalculator.swift */,
+				AA0100000000000000000097 /* MilestoneEngine.swift */,
+				AA0100000000000000000098 /* EasterEgg.swift */,
+				AA0100000000000000000099 /* NoSpendLedger.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -602,6 +621,8 @@
 				AA010000000000000000008F /* TransactionEntryServiceTests.swift */,
 				AA0100000000000000000092 /* MerchantSuggestionTests.swift */,
 				AA0100000000000000000095 /* SavingsGoalContributionServiceTests.swift */,
+				AA010000000000000000009B /* StreakCalculatorTests.swift */,
+				AA010000000000000000009C /* NoSpendLedgerTests.swift */,
 			);
 			path = EggSpendTests;
 			sourceTree = "<group>";
@@ -791,6 +812,11 @@
 				AA0200000000000000000065 /* OnboardingView.swift in Sources */,
 				AA0200000000000000000066 /* DuplicateSweeper.swift in Sources */,
 				AA0200000000000000000079 /* SavingsGoalContributionService.swift in Sources */,
+				AA020000000000000000007B /* StreakCalculator.swift in Sources */,
+				AA020000000000000000007C /* MilestoneEngine.swift in Sources */,
+				AA020000000000000000007D /* EasterEgg.swift in Sources */,
+				AA020000000000000000007E /* NoSpendLedger.swift in Sources */,
+				AA020000000000000000007F /* NestStreakCard.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -830,6 +856,8 @@
 				AA0200000000000000000074 /* TransactionEntryServiceTests.swift in Sources */,
 				AA0200000000000000000077 /* MerchantSuggestionTests.swift in Sources */,
 				AA020000000000000000007A /* SavingsGoalContributionServiceTests.swift in Sources */,
+				AA0200000000000000000080 /* StreakCalculatorTests.swift in Sources */,
+				AA0200000000000000000081 /* NoSpendLedgerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

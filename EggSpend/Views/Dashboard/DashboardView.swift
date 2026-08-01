@@ -4,8 +4,10 @@ import SwiftData
 struct DashboardView: View {
     @Environment(TabRouter.self) private var tabRouter
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.scenePhase) private var scenePhase
 
     @Query(sort: \Transaction.date, order: .reverse) private var transactions: [Transaction]
+    @Query private var transfers: [Transfer]
     @Query private var accounts: [Account]
     @Query(filter: #Predicate<Budget> { $0.isActive }) private var budgets: [Budget]
     @Query(filter: #Predicate<SavingsGoal> { $0.statusRaw == "Active" }, sort: \SavingsGoal.createdAt)
@@ -18,6 +20,19 @@ struct DashboardView: View {
     @State private var showSettings = false
     @State private var quickAddDraft: QuickAddDraft?
     @State private var safeSpendResult = DashboardView.emptySafeSpendResult
+
+    // MARK: - Nest streak state
+    //
+    // `NoSpendLedger` is UserDefaults-backed and therefore not observable, so the
+    // marked days are mirrored into `@State` and refreshed explicitly: once when
+    // the view appears, on every return to `.active` (a day can roll over while
+    // the app is backgrounded, which changes what "today" means), and immediately
+    // after the user marks or undoes a day.
+    private let noSpendLedger = NoSpendLedger()
+    /// Seeded from the ledger at first construction so the streak renders correctly
+    /// on the very first frame — an empty initial value would briefly show a
+    /// no-spend-marked day as "at risk" before `.task` corrected it.
+    @State private var noSpendDays: Set<Date> = NoSpendLedger().markedDays()
 
     // MARK: - AI narrative state (T19b)
     @AppStorage(SettingsView.aiNarrativeStorageKey) private var aiNarrativeEnabled = false
@@ -54,6 +69,12 @@ struct DashboardView: View {
 
     private var recentTransactions: [Transaction] {
         Array(transactions.prefix(5))
+    }
+
+    // MARK: - Streak
+
+    private var todayIsNoSpend: Bool {
+        noSpendDays.contains(Calendar.current.startOfDay(for: .now))
     }
 
     private var topBudgets: [Budget] {
@@ -135,6 +156,7 @@ struct DashboardView: View {
                     VStack(spacing: Space.md) {
                         safeToSpendCard
                         statGrid
+                        streakCard
                         if !spendingDeltas.isEmpty { insightRow }
                         recentSection
                         progressSection
@@ -198,6 +220,12 @@ struct DashboardView: View {
             .task(id: safeSpendRefreshKey) {
                 refreshSafeSpendResult()
             }
+            .task { refreshNoSpendDays() }
+            .onChange(of: scenePhase) { _, newPhase in
+                // A day can roll over while backgrounded, which changes which day
+                // "today" is and therefore whether the streak is still covered.
+                if newPhase == .active { refreshNoSpendDays() }
+            }
         }
     }
 
@@ -243,11 +271,38 @@ struct DashboardView: View {
         )
     }
 
+    private func refreshNoSpendDays() {
+        noSpendDays = noSpendLedger.markedDays()
+    }
+
+    private func markTodayNoSpend() {
+        noSpendLedger.mark(.now)
+        refreshNoSpendDays()
+    }
+
+    private func undoTodayNoSpend() {
+        noSpendLedger.unmark(.now)
+        refreshNoSpendDays()
+    }
+
     private var safeToSpendCard: some View {
         NavigationLink(destination: SafeToSpendView()) {
             SafeSpendHeroCard(result: safeSpendResult)
         }
         .buttonStyle(.plain)
+    }
+
+    private var streakCard: some View {
+        // One walk of the transaction/transfer arrays, shared by both calls —
+        // `loggedDays` is O(n) and `body` re-evaluates on every @Query change.
+        let logged = StreakCalculator.loggedDays(transactions: transactions, transfers: transfers)
+        return NestStreakCard(
+            streak: StreakCalculator.streak(loggedDays: logged, noSpendDays: noSpendDays),
+            days: StreakCalculator.recentDays(loggedDays: logged, noSpendDays: noSpendDays),
+            todayIsNoSpend: todayIsNoSpend,
+            onMarkNoSpend: markTodayNoSpend,
+            onUndoNoSpend: undoTodayNoSpend
+        )
     }
 
     private var statGrid: some View {
